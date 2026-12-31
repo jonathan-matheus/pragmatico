@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<ruleset name="Pragmatico">
+	<description>Padrão de código do WordPress para o tema e os testes.</description>
+
+	<file>pragmatico</file>
+	<file>tests</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress"/>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="pragmatico"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- O cabeçalho dos padrões é lido pelo WordPress e tem formato próprio. -->
+	<rule ref="Squiz.Commenting.FileComment">
+		<exclude-pattern>pragmatico/patterns/*</exclude-pattern>
+	</rule>
+
+	<!-- Os testes seguem os nomes de arquivo do PSR-4 e leem arquivos locais. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+</ruleset>

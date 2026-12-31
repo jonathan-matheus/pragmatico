@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Roda os linters e os testes antes de cada commit. Se algo falhar, o commit é cancelado.
+# Ativar em uma máquina nova: git config core.hooksPath .githooks
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+cancelar() {
+	printf '\n✖ Commit cancelado: %s\n' "$1" >&2
+	exit 1
+}
+
+docker info >/dev/null 2>&1 || cancelar 'o Docker não está rodando.'
+[ -x vendor/bin/phpunit ] || cancelar 'faltam pacotes. Rode: docker compose run --rm composer install'
+[ -x node_modules/.bin/stylelint ] || cancelar 'faltam pacotes. Rode: docker compose run --rm npm ci'
+
+# Verifica uma cópia do que será commitado, e não os arquivos da pasta:
+# uma correção esquecida fora do "git add" não pode esconder um erro.
+copia=$(mktemp -d "$(git rev-parse --absolute-git-dir)/pre-commit.XXXXXX") || exit 1
+trap 'rm -rf "$copia"' EXIT
+mkdir -p "$copia/pragmatico" "$copia/tests"
+git checkout-index --all --prefix="$copia/" || cancelar 'não foi possível ler os arquivos do commit.'
+
+volumes=()
+for item in pragmatico tests composer.json package.json phpcs.xml.dist phpunit.xml.dist .stylelintrc.json; do
+	[ -e "$copia/$item" ] && volumes+=(--volume "$copia/$item:/app/$item:ro")
+done
+
+falhas=()
+verificar() {
+	local nome=$1 saida
+	shift
+	printf '%-10s ' "$nome"
+	if saida=$(docker compose run --rm -T "${volumes[@]}" "$@" </dev/null 2>&1); then
+		echo '✔'
+	else
+		printf '✖\n%s\n\n' "$saida"
+		falhas+=("$nome")
+	fi
+}
+
+verificar 'Lint PHP' composer lint
+verificar 'Lint CSS' npm run lint
+verificar 'Testes' composer test
+
+[ ${#falhas[@]} -eq 0 ] || cancelar "corrija e tente de novo ($(IFS=,; echo "${falhas[*]}" | sed 's/,/, /g'))."

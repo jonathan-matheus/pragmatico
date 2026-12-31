@@ -1,0 +1,33 @@
+<!-- wp:group {"className":"pagina","layout":{"type":"default"}} -->
+<div class="wp-block-group pagina"><!-- wp:template-part {"slug":"lateral","tagName":"header","className":"lateral"} /-->
+
+<!-- wp:group {"className":"conteudo","layout":{"type":"default"}} -->
+<div class="wp-block-group conteudo"><!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group"><!-- wp:query-title {"type":"archive"} /-->
+
+<!-- wp:term-description /-->
+
+<!-- wp:query {"queryId":3,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"lista-posts"} -->
+<div class="wp-block-query lista-posts"><!-- wp:post-template -->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+
+<!-- wp:post-date {"format":"j M Y"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous {"label":"Mais recentes"} /-->
+
+<!-- wp:query-pagination-next {"label":"Mais antigos"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nenhum post encontrado.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"rodape","tagName":"footer","className":"rodape"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

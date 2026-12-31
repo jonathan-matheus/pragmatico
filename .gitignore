@@ -1,3 +1,6 @@
 .env
 database/
 wordpress/
+vendor/
+node_modules/
+.phpunit.cache/
