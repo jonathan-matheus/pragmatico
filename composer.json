@@ -1,0 +1,25 @@
+{
+  "name": "jonathan-matheus/pragmatico",
+  "description": "Tema de blocos do site pragmatico.dev",
+  "type": "project",
+  "license": "proprietary",
+  "require-dev": {
+    "brain/monkey": "^2.8",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+    "phpunit/phpunit": "^13.5",
+    "wp-coding-standards/wpcs": "^3.4"
+  },
+  "autoload-dev": {
+    "psr-4": { "Pragmatico\\Tests\\": "tests/" }
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "lint:fix": "phpcbf",
+    "test": "phpunit"
+  },
+  "config": {
+    "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true },
+    "platform": { "php": "8.5.0" },
+    "sort-packages": true
+  }
+}

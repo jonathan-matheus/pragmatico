@@ -1,4 +1,102 @@
 {
   "$schema": "https://schemas.wp.org/trunk/theme.json",
-  "version": 3
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": false,
+    "layout": { "contentSize": "700px", "wideSize": "700px" },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "palette": [
+        { "slug": "fundo", "name": "Fundo", "color": "#0f1418" },
+        { "slug": "painel", "name": "Painel", "color": "#161d23" },
+        { "slug": "linha", "name": "Linha", "color": "#29343c" },
+        { "slug": "apagado", "name": "Texto apagado", "color": "#8b9aa3" },
+        { "slug": "texto", "name": "Texto", "color": "#a9b5bc" },
+        { "slug": "claro", "name": "Claro", "color": "#edf1f2" },
+        { "slug": "destaque", "name": "Destaque", "color": "#e8705f" },
+        { "slug": "botao", "name": "Botão", "color": "#bf3f30" }
+      ]
+    },
+    "typography": {
+      "fluid": false,
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "titulo",
+          "name": "Marcellus",
+          "fontFamily": "Marcellus, Georgia, serif",
+          "fontFace": [
+            { "fontFamily": "Marcellus", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/marcellus.woff2" ] }
+          ]
+        },
+        {
+          "slug": "corpo",
+          "name": "Figtree",
+          "fontFamily": "Figtree, system-ui, sans-serif",
+          "fontFace": [
+            { "fontFamily": "Figtree", "fontWeight": "400 600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree.woff2" ] }
+          ]
+        },
+        { "slug": "codigo", "name": "Código", "fontFamily": "ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" }
+      ],
+      "fontSizes": [
+        { "slug": "pequeno", "name": "Pequeno", "size": "0.9375rem" },
+        { "slug": "normal", "name": "Normal", "size": "1.0625rem" },
+        { "slug": "medio", "name": "Médio", "size": "1.25rem" },
+        { "slug": "grande", "name": "Grande", "size": "1.75rem" },
+        { "slug": "enorme", "name": "Enorme", "size": "clamp(1.75rem, 3.6vw, 2.5rem)" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "var:preset|color|fundo", "text": "var:preset|color|texto" },
+    "spacing": { "blockGap": "1.5rem" },
+    "typography": { "fontFamily": "var:preset|font-family|corpo", "fontSize": "var:preset|font-size|normal", "lineHeight": "1.65" },
+    "elements": {
+      "heading": {
+        "color": { "text": "var:preset|color|claro" },
+        "typography": { "fontFamily": "var:preset|font-family|titulo", "fontWeight": "400", "lineHeight": "1.2" }
+      },
+      "h1": { "typography": { "fontSize": "var:preset|font-size|enorme", "lineHeight": "1.25" } },
+      "h2": { "typography": { "fontSize": "var:preset|font-size|grande" } },
+      "h3": { "typography": { "fontSize": "var:preset|font-size|medio" } },
+      "h4": { "typography": { "fontSize": "var:preset|font-size|normal" } },
+      "link": {
+        "color": { "text": "currentColor" },
+        ":hover": { "color": { "text": "var:preset|color|destaque" } }
+      },
+      "button": {
+        "border": { "radius": "3px", "width": "0" },
+        "color": { "background": "var:preset|color|botao", "text": "#ffffff" },
+        "spacing": { "padding": { "top": "0.7rem", "right": "1.4rem", "bottom": "0.7rem", "left": "1.4rem" } },
+        "typography": { "fontSize": "var:preset|font-size|normal", "fontWeight": "600", "lineHeight": "1.65", "textDecoration": "none" },
+        ":hover": { "color": { "background": "var:preset|color|claro", "text": "var:preset|color|fundo" } }
+      },
+      "caption": { "color": { "text": "var:preset|color|apagado" }, "typography": { "fontSize": "var:preset|font-size|pequeno" } }
+    },
+    "blocks": {
+      "core/code": {
+        "border": { "radius": "4px", "width": "0" },
+        "color": { "background": "var:preset|color|painel", "text": "var:preset|color|claro" },
+        "spacing": { "padding": { "top": "1.25rem", "right": "1.5rem", "bottom": "1.25rem", "left": "1.5rem" } },
+        "typography": { "fontFamily": "var:preset|font-family|codigo", "fontSize": "var:preset|font-size|pequeno" }
+      },
+      "core/image": { "border": { "radius": "4px" } },
+      "core/post-date": { "typography": { "fontSize": "var:preset|font-size|pequeno" } },
+      "core/post-terms": { "typography": { "fontSize": "var:preset|font-size|pequeno" } },
+      "core/quote": {
+        "border": { "left": { "color": "var:preset|color|linha", "style": "solid", "width": "1px" } },
+        "spacing": { "padding": { "left": "1.5rem" } }
+      },
+      "core/separator": { "border": { "color": "var:preset|color|linha", "width": "1px" }, "color": { "text": "var:preset|color|linha" } }
+    }
+  },
+  "templateParts": [
+    { "name": "lateral", "title": "Lateral", "area": "header" },
+    { "name": "rodape", "title": "Rodapé", "area": "footer" }
+  ],
+  "customTemplates": []
 }

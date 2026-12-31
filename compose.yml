@@ -24,3 +24,23 @@ services:
     volumes:
       - ./wordpress:/var/www/html
       - ./pragmatico:/var/www/html/wp-content/themes/pragmatico
+
+  # Ferramentas de desenvolvimento: não sobem com "docker compose up".
+  composer:
+    image: composer:2
+    profiles: [ferramentas]
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/app
+
+  npm:
+    image: node:24-bookworm-slim
+    profiles: [ferramentas]
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    entrypoint: ["npm"]
+    environment:
+      - npm_config_cache=/tmp/npm
+      - npm_config_update_notifier=false
+    volumes:
+      - .:/app

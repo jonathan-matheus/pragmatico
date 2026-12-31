@@ -3,8 +3,252 @@ Theme Name: Pragmatico
 Theme URI: https://pragmatico.dev
 Author: Jonathan Matheus
 Description: Tema de bloco do site pragmatico.dev
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.6
 Requires PHP: 8.5
 Text Domain: pragmatico
 */
+
+/* Cores, fontes e tamanhos ficam no theme.json. Aqui fica só o layout. */
+
+html { scroll-behavior: smooth; }
+h1, h2, h3, .nome { text-wrap: balance; }
+a { text-underline-offset: 0.25em; }
+:focus-visible { outline: 2px solid var(--wp--preset--color--destaque); outline-offset: 4px; border-radius: 2px; }
+
+/* Estrutura: lateral fixa + conteúdo */
+.pagina {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 6rem;
+}
+.pagina > * { margin-block: 0; }
+
+.lateral {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100vh;
+  min-height: 600px;
+  padding: 4rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.admin-bar .lateral { top: 32px; height: calc(100vh - 32px); }
+.lateral > *, .apresentacao > * { margin-block: 0; }
+
+.lateral .marca { font: 400 1.125rem/1.65 var(--wp--preset--font-family--titulo); }
+.marca a { text-decoration: none; }
+.lateral .foto { width: 96px; margin: 2.25rem 0 1.5rem; }
+.lateral .foto img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.nome { color: var(--wp--preset--color--claro); font: 400 2.75rem/1.05 var(--wp--preset--font-family--titulo); }
+.lateral .cargo { max-width: 24ch; margin-top: 0.75rem; }
+
+.lateral .menu { margin-top: 2.5rem; }
+.menu .wp-block-navigation__container { display: grid; justify-items: start; gap: 0.25rem; margin: 0; }
+
+.menu .wp-block-navigation-item .wp-block-navigation-item__content {
+  position: relative;
+  padding: 0.25rem 0;
+  color: var(--wp--preset--color--claro);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+/* Losango de seleção, como em menu de jogo */
+.menu .wp-block-navigation-item__content::before {
+  content: "";
+  position: absolute;
+  left: -1.15rem;
+  top: calc(50% - 3px);
+  width: 7px;
+  height: 7px;
+  background: var(--wp--preset--color--destaque);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s;
+}
+.menu .wp-block-navigation-item__content:is(:hover, :focus-visible) { color: var(--wp--preset--color--claro); transform: translateX(1.15rem); }
+.menu .wp-block-navigation-item__content:is(:hover, :focus-visible)::before { transform: rotate(45deg) scale(1); }
+
+.redes, .tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; font-size: 0.9375rem; }
+.contato > .email { margin-block: 1rem 0; color: var(--wp--preset--color--claro); }
+.contato .redes { gap: 0.25rem 1.25rem; margin-block: 0.5rem 0; }
+
+/* Conteúdo */
+.conteudo { padding: 4rem 0 3rem; }
+.secao { scroll-margin-top: 3rem; }
+main > .secao { margin-block: 0 6rem; }
+.secao > * { margin-block: 0; }
+.secao > h2, .titulo-com-link { margin-bottom: 1.75rem; }
+.abertura h1 { margin-bottom: 1.5rem; }
+.abertura p { max-width: 58ch; }
+
+/* Projetos: o principal ocupa a linha inteira */
+.projetos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.projetos > .projeto {
+  display: flex;
+  flex-direction: column;
+  margin-block: 0;
+  padding: 1.75rem;
+  border-radius: 4px;
+  background: var(--wp--preset--color--painel);
+}
+.projeto > * { margin-block: 0; }
+.projeto > p { margin-block: 0.6rem 1.25rem; }
+.projeto > .tags { gap: 0.4rem 1rem; margin-top: auto; color: var(--wp--preset--color--apagado); font-weight: 500; }
+.projetos > .projeto-principal { grid-column: 1 / -1; padding: 2.5rem; }
+.projeto-principal > h3 { font-size: 1.875rem; }
+.projeto-principal > p { max-width: 54ch; }
+
+/* Linha do tempo */
+.etapa {
+  position: relative;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 2.5rem;
+}
+.linha-do-tempo > .etapa { margin-block: 0; padding-bottom: 2.5rem; }
+.linha-do-tempo > .etapa:last-child { padding-bottom: 0; }
+.etapa > *, .detalhe > * { margin-block: 0; }
+
+.etapa::before {
+  content: "";
+  position: absolute;
+  left: 189px;
+  top: 0.6rem;
+  bottom: -0.6rem;
+  width: 1px;
+  background: var(--wp--preset--color--linha);
+}
+.etapa:last-child::before { bottom: 0; }
+
+.etapa::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  left: 185px;
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--wp--preset--color--apagado);
+  background: var(--wp--preset--color--fundo);
+  transform: rotate(45deg);
+}
+.atual::after { border-color: var(--wp--preset--color--destaque); background: var(--wp--preset--color--destaque); }
+.periodo { font-size: 0.9375rem; white-space: nowrap; }
+.atual .periodo { color: var(--wp--preset--color--destaque); }
+.detalhe > .empresa { margin-block: 0.2rem 0.5rem; color: var(--wp--preset--color--claro); font-size: 0.9375rem; }
+
+/* Listas de posts */
+.titulo-com-link { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.titulo-com-link > * { margin-block: 0; }
+main > .lista-posts { margin-top: 2.5rem; }
+.lista-posts .wp-block-post-template { border-bottom: 1px solid var(--wp--preset--color--linha); }
+
+.lista-posts .wp-block-post {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  margin-block: 0;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--wp--preset--color--linha);
+}
+.lista-posts .wp-block-post > * { margin-block: 0; }
+.lista-posts .wp-block-post-title { font: 500 1.0625rem/1.4 var(--wp--preset--font-family--corpo); text-wrap: pretty; }
+.lista-posts .wp-block-post-title a { text-decoration: none; }
+.lista-posts .wp-block-post-title a::after { content: ""; position: absolute; inset: 0; } /* linha toda clicável */
+.lista-posts .wp-block-post-date { flex-shrink: 0; }
+
+/* Post e página */
+.cabecalho-post > * { margin-block: 0; }
+.cabecalho-post .wp-block-post-date { margin-top: 0.75rem; }
+main > .texto { margin-top: 2.5rem; }
+.texto > * { max-width: 68ch; }
+.texto > :is(pre, figure, .wp-block-cover, .wp-block-table) { max-width: none; }
+.texto > :is(h2, h3, h4) { margin-top: 2.75rem; }
+.texto :is(p, li, h2, h3, h4) { overflow-wrap: anywhere; }
+.texto :is(strong, b) { color: var(--wp--preset--color--claro); font-weight: 600; }
+.texto :is(h2, h3, h4) :is(strong, b) { font-weight: inherit; } /* a Marcellus não tem negrito */
+.texto .wp-block-image img { width: auto; max-height: 34rem; } /* imagens verticais não tomam a tela toda */
+.texto .wp-block-separator { border: 0; border-top: 1px solid var(--wp--preset--color--linha); margin-block: 2.75rem; }
+.wp-block-code { overflow-x: auto; }
+.wp-block-code code { white-space: pre; overflow-wrap: normal; }
+:not(pre) > code { padding: 0.1em 0.35em; border-radius: 3px; background: var(--wp--preset--color--painel); color: var(--wp--preset--color--claro); font: 0.9em var(--wp--preset--font-family--codigo); }
+.texto :is(td, th) { padding: 0.6rem 1rem 0.6rem 0; border: 0; border-bottom: 1px solid var(--wp--preset--color--linha); text-align: left; vertical-align: top; }
+main > .wp-block-post-terms { margin-top: 3rem; }
+main > .wp-block-post-terms + .wp-block-post-terms { margin-top: 0.25rem; }
+.vizinhos { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+main > .vizinhos { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--wp--preset--color--linha); }
+.vizinhos > * { margin-block: 0; }
+.vizinhos .post-navigation-link-next { grid-column: 2; text-align: right; }
+.vizinhos a { display: block; color: var(--wp--preset--color--claro); text-decoration: none; }
+.vizinhos a:hover { color: var(--wp--preset--color--destaque); }
+.vizinhos .post-navigation-link__label { display: block; color: var(--wp--preset--color--texto); font-size: 0.9375rem; }
+
+.wp-block-search__input {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--wp--preset--color--apagado);
+  border-radius: 3px;
+  background: var(--wp--preset--color--painel);
+  color: var(--wp--preset--color--claro);
+}
+.conteudo > .rodape { margin-block: 6rem 0; }
+
+/* Notebook: aperta a lateral para o botão não encostar no menu */
+@media (height <= 850px) and (width >= 901px) {
+  .lateral { padding: 2.5rem 0; }
+  .conteudo { padding-top: 2.5rem; }
+  .lateral .foto { width: 80px; margin: 1.5rem 0 1.1rem; }
+  .lateral .menu { margin-top: 1.5rem; }
+  .menu .wp-block-navigation__container { gap: 0; }
+}
+
+@media (height <= 700px) and (width >= 901px) {
+  .lateral { padding: 1.5rem 0; min-height: 560px; }
+  .conteudo { padding-top: 1.5rem; }
+  .nome { font-size: 2.25rem; }
+}
+
+/* Tablet e celular: a lateral vira cabeçalho */
+@media (width <= 900px) {
+  .pagina { display: block; padding: 0 1.25rem; }
+  .lateral, .admin-bar .lateral { position: static; height: auto; min-height: 0; padding: 1.5rem 0 0; gap: 1.75rem; }
+  .lateral .foto { width: 72px; margin: 1.75rem 0 1rem; }
+  .nome { font-size: 2.25rem; }
+  .lateral .cargo { max-width: none; }
+  .lateral .menu { margin-top: 1.25rem; }
+  .menu .wp-block-navigation__container { display: flex; gap: 1.5rem; }
+  .menu .wp-block-navigation-item__content:is(:hover, :focus-visible) { transform: none; }
+  .menu .wp-block-navigation-item__content::before { display: none; }
+  .conteudo { padding-top: 3.5rem; }
+
+  /* Fora da inicial, cabeçalho compacto: o texto vem primeiro */
+  body:not(.home) :is(.apresentacao .foto, .apresentacao .cargo, .contato) { display: none; }
+  body:not(.home) .nome { margin-top: 0.5rem; font-size: 1.75rem; }
+  body:not(.home) .conteudo { padding-top: 2.5rem; }
+  main > .secao { margin-bottom: 4rem; }
+}
+
+@media (width <= 600px) {
+  .projetos { grid-template-columns: 1fr; }
+  .projetos > .projeto-principal { padding: 1.75rem; }
+  .projeto-principal > h3 { font-size: 1.5rem; }
+  .etapa { display: block; padding-left: 2rem; }
+  .etapa::before { left: 5px; }
+  .etapa::after { left: 0.5px; }
+  .lista-posts .wp-block-post { display: block; }
+  .lista-posts .wp-block-post-date { margin-top: 0.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
