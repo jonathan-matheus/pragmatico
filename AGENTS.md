@@ -9,6 +9,7 @@ Tema de blocos do WordPress para o site [pragmatico.dev](https://pragmatico.dev)
   - `style.css`: só o layout, usando as variáveis do `theme.json`.
   - `patterns/`: textos e seções da página inicial, da lateral e do rodapé.
   - `templates/` e `parts/`: estrutura das páginas.
+- `scripts/publicar.sh`: publica o tema no site.
 - `tests/`: testes unitários. O WordPress é simulado com o Brain Monkey.
 - `wordpress/` e `database/`: ambiente local, fora do Git. Não edite nem apague.
 
@@ -54,13 +55,28 @@ A `main` está sempre pronta para publicar. Nada é commitado direto nela.
 3. **Envie a branch e abra um pull request** para a `main`, dizendo o que mudou, por que e como conferir. Se mudar o visual, inclua capturas em desktop e celular. Para pedir opinião antes de terminar, abra como rascunho.
 4. **Espere as verificações.** O GitHub Actions roda os linters e os testes em todo pull request. Se algo falhar, corrija na mesma branch.
 5. **Faça o merge** só com as verificações verdes e a revisão concluída. Depois, apague a branch.
-6. **Publique.** O merge não atualiza o site: a publicação no pragmatico.dev é manual. Faça um backup do site antes.
+6. **Publique** com `scripts/publicar.sh`. O merge não atualiza o site.
 
 Correções urgentes seguem o mesmo caminho.
 
 ### Hook de pre-commit
 
 O hook em `.githooks/pre-commit` roda os linters e os testes no conteúdo que será commitado e cancela o commit se algo falhar. Corrija a causa. Não use `--no-verify`.
+
+## Publicação
+
+O pragmatico.dev roda em uma VPS, com WordPress e banco próprios. Para publicar o tema que está na `main`:
+
+```bash
+scripts/publicar.sh
+```
+
+O script mostra o que vai mudar, pede confirmação, faz backup, envia o tema e testa o site. Se algo falhar, volta sozinho para a versão anterior. Ele publica a `main` do GitHub, e não os arquivos da sua pasta.
+
+Antes da primeira vez, preencha `PUBLICAR_SSH` e `PUBLICAR_PASTA` no `.env`.
+
+- Só o tema é publicado. Posts, páginas e imagens são criados direto no painel do site e não passam pelo Git.
+- Para desfazer uma publicação que passou no teste, reverta o pull request no GitHub, faça o merge e publique de novo.
 
 ## Regras do código
 
