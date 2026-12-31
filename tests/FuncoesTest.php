@@ -8,6 +8,7 @@
 namespace Pragmatico\Tests;
 
 use Brain\Monkey\Functions;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 
 /**
@@ -33,6 +34,7 @@ final class FuncoesTest extends CasoDeTeste {
 		self::assertNotFalse( has_action( 'after_setup_theme', 'pragmatico_configurar_editor' ) );
 		self::assertNotFalse( has_action( 'wp_enqueue_scripts', 'pragmatico_carregar_estilos' ) );
 		self::assertNotFalse( has_action( 'init', 'pragmatico_registrar_categoria_de_padroes' ) );
+		self::assertNotFalse( has_filter( 'get_site_icon_url', 'pragmatico_definir_icone' ) );
 	}
 
 	/**
@@ -66,5 +68,45 @@ final class FuncoesTest extends CasoDeTeste {
 			->with( 'pragmatico', array( 'label' => 'Pragmatico' ) );
 
 		pragmatico_registrar_categoria_de_padroes();
+	}
+
+	/**
+	 * Tamanhos que o WordPress pede e o arquivo esperado para cada um.
+	 *
+	 * @return array<string, array{int, string}>
+	 */
+	public static function tamanhos_do_icone(): array {
+		return array(
+			'aba do navegador' => array( 32, 'icone.png' ),
+			'Android'          => array( 192, 'icone.png' ),
+			'iPhone'           => array( 180, 'icone-aplicativo.png' ),
+			'Windows'          => array( 270, 'icone-aplicativo.png' ),
+		);
+	}
+
+	/**
+	 * Sem ícone no painel, o do tema substitui até o logo do WordPress.
+	 *
+	 * @param int    $tamanho Tamanho pedido.
+	 * @param string $arquivo Arquivo esperado.
+	 */
+	#[DataProvider( 'tamanhos_do_icone' )]
+	public function test_usa_o_icone_do_tema( int $tamanho, string $arquivo ): void {
+		Functions\when( 'get_option' )->justReturn( '0' );
+
+		self::assertSame(
+			self::SITE . '/tema/assets/images/' . $arquivo,
+			pragmatico_definir_icone( self::SITE . '/wp-includes/images/w-logo.png', $tamanho )
+		);
+		self::assertFileExists( self::TEMA . '/assets/images/' . $arquivo );
+	}
+
+	/**
+	 * O ícone escolhido no painel tem prioridade.
+	 */
+	public function test_respeita_o_icone_do_painel(): void {
+		Functions\when( 'get_option' )->justReturn( '42' );
+
+		self::assertSame( self::SITE . '/meu-icone.png', pragmatico_definir_icone( self::SITE . '/meu-icone.png', 32 ) );
 	}
 }
